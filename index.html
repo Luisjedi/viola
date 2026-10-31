@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172719">
+  <meta name="description" content="Ouça a Rádio Viola Caipira de Patrocínio, Minas Gerais.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Rádio Viola Caipira MG</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101b13;--panel:#1b2b1e;--gold:#d8bb7d;--cream:#f5ebd4;--muted:#c4b895}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#2b422d 0,#101b13 65%);color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:flex;justify-content:center}
+    main{width:min(100%,520px);padding:calc(22px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:20px}
+    header{display:flex;align-items:center;gap:12px}.mark{width:52px;height:52px;border:1px solid #8b754b;border-radius:16px;display:grid;place-items:center;background:#253a28;font-size:27px}h1{font-size:19px;letter-spacing:1.2px;margin:0}header p{margin:4px 0 0;color:var(--muted);font-size:12px;letter-spacing:1.5px}
+    .art{height:230px;border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(180deg,rgba(15,25,17,.05),rgba(15,25,17,.78)),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85') center/cover;display:flex;align-items:end;padding:22px;border:1px solid #4c5b40}
+    .art strong{font-size:25px;line-height:1.15;max-width:290px}.tag{font-size:11px;letter-spacing:1.5px;color:var(--gold);margin-bottom:8px}
+    .panel{background:rgba(27,43,30,.9);border:1px solid #3a4a37;border-radius:22px;padding:22px;text-align:center}.live{display:flex;align-items:center;justify-content:center;gap:8px;color:#b8d5a5;font-size:12px;letter-spacing:1.5px}.dot{width:8px;height:8px;border-radius:50%;background:#83c46d;box-shadow:0 0 12px #83c46d}.station{font-size:20px;font-weight:700;margin:15px 0 5px}.place{font-size:13px;color:var(--muted)}
+    button,.link{border:0;border-radius:999px;background:var(--gold);color:#172719;font-size:16px;font-weight:750;padding:16px 22px;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:10px;width:100%;margin-top:20px}.secondary{background:transparent;border:1px solid #8d805e;color:var(--cream);margin-top:10px;font-size:14px;padding:13px}
+    .note{font-size:12px;line-height:1.5;color:var(--muted);text-align:center}.player{width:100%;height:300px;border:1px solid #53634a;border-radius:16px;background:#fff;display:none}.player.show{display:block}.hidden{display:none!important}footer{text-align:center;color:#8f987f;font-size:11px;margin-top:auto}
+  </style>
+</head>
+<body>
+<main>
+  <header><div class="mark">📻</div><div><h1>RÁDIO VIOLA CAIPIRA</h1><p>PATROCÍNIO • MINAS GERAIS</p></div></header>
+  <section class="art"><div><div class="tag">MÚSICA SERTANEJA RAIZ</div><strong>Aqui a moda<br>é bruta!</strong></div></section>
+  <section class="panel">
+    <div class="live"><span class="dot"></span> TRANSMISSÃO PELA INTERNET</div>
+    <div class="station">Rádio Viola Caipira MG</div><div class="place">Patrocínio – Minas Gerais</div>
+    <button id="listen">▶ &nbsp; OUVIR AGORA</button>
+    <a class="link secondary" id="openOfficial" href="https://radioviolacaipira.com/" target="_blank" rel="noopener">Abrir site oficial da rádio ↗</a>
+  </section>
+  <iframe class="player" id="radioFrame" title="Player oficial da Rádio Viola Caipira" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <p class="note">Toque em “Ouvir agora” para carregar o player oficial. Se ele não aparecer dentro do aplicativo, use “Abrir site oficial da rádio”. A transmissão depende da disponibilidade da emissora e de conexão com a internet.</p>
+  <footer>Aplicativo independente • Não oficial • Sinal fornecido pela emissora</footer>
+</main>
+<script>
+  const frame=document.getElementById('radioFrame');
+  document.getElementById('listen').addEventListener('click',()=>{
+    frame.src='https://radioviolacaipira.com/';
+    frame.classList.add('show');
+    frame.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+    window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  }
+</script>
+</body>
+</html>
